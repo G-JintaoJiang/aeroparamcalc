@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工程计算工具箱</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>工程计算工具箱</h1>
+        <p>科学计算、单位联动换算、航空静参/总参、边界层网格与公式文档</p>
+      </div>
+      <div class="topbar-stats" aria-label="工具概览">
+        <span><strong>5</strong> 个模块</span>
+        <span><strong>13</strong> 类单位</span>
+        <span><strong>ISA</strong> 大气</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="tabs" aria-label="工具分类">
+      <button class="tab active" data-tab="calculator">计算器</button>
+      <button class="tab" data-tab="units">单位换算</button>
+      <button class="tab" data-tab="aero">航空计算</button>
+      <button class="tab" data-tab="boundary">边界层</button>
+      <button class="tab" data-tab="docs">公式文档</button>
+    </nav>
+
+    <section id="calculator" class="panel active">
+      <div class="panel-core calc-layout">
+        <div class="tool-grid calculator-grid scientific-grid" id="calculatorKeys">
+          <div class="calc-display-wrap">
+            <div class="calc-display" id="calcDisplay">0</div>
+            <button type="button" class="copy-btn" id="copyCalcBtn" aria-label="复制计算器文本">复制</button>
+          </div>
+          <button data-calc="clear" data-name="清空" class="danger" title="清空">C</button>
+          <button data-calc="back" data-name="退格" title="退格">←</button>
+          <button data-calc="angleMode" data-name="角度/弧度切换" id="angleModeBtn" title="切换三角函数输入为角度或弧度">DEG</button>
+          <button data-calc="(" data-name="左括号" title="左括号">(</button>
+          <button data-calc=")" data-name="右括号" title="右括号">)</button>
+
+          <button data-calc="sin(" data-name="正弦" title="正弦">sin</button>
+          <button data-calc="cos(" data-name="余弦" title="余弦">cos</button>
+          <button data-calc="tan(" data-name="正切" title="正切">tan</button>
+          <button data-calc="log(" data-name="常用对数" title="常用对数">log</button>
+          <button data-calc="ln(" data-name="自然对数" title="自然对数">ln</button>
+
+          <button data-calc="asin(" data-name="反正弦" title="反正弦">asin</button>
+          <button data-calc="acos(" data-name="反余弦" title="反余弦">acos</button>
+          <button data-calc="atan(" data-name="反正切" title="反正切">atan</button>
+          <button data-calc="sqrt(" data-name="平方根" title="平方根">√</button>
+          <button data-calc="^" data-name="幂运算" title="幂运算">x^y</button>
+
+          <button data-calc="7" data-name="数字 7" title="数字 7">7</button>
+          <button data-calc="8" data-name="数字 8" title="数字 8">8</button>
+          <button data-calc="9" data-name="数字 9" title="数字 9">9</button>
+          <button data-calc="*" data-name="乘法" title="乘法">×</button>
+          <button data-calc="square" data-name="平方" title="平方">x²</button>
+
+          <button data-calc="4" data-name="数字 4" title="数字 4">4</button>
+          <button data-calc="5" data-name="数字 5" title="数字 5">5</button>
+          <button data-calc="6" data-name="数字 6" title="数字 6">6</button>
+          <button data-calc="-" data-name="减法" title="减法">−</button>
+          <button data-calc="cube" data-name="立方" title="立方">x³</button>
+
+          <button data-calc="1" data-name="数字 1" title="数字 1">1</button>
+          <button data-calc="2" data-name="数字 2" title="数字 2">2</button>
+          <button data-calc="3" data-name="数字 3" title="数字 3">3</button>
+          <button data-calc="+" data-name="加法" title="加法">+</button>
+          <button data-calc="fact(" data-name="阶乘" title="阶乘">n!</button>
+
+          <button data-calc="0" data-name="数字 0" title="数字 0">0</button>
+          <button data-calc="." data-name="小数点" title="小数点">.</button>
+          <button data-calc="pi" data-name="圆周率" title="圆周率">π</button>
+          <button data-calc="e" data-name="自然常数" title="自然常数">e</button>
+          <button data-calc="%" data-name="百分号" title="百分号">%</button>
+
+          <button data-calc="abs(" data-name="绝对值" title="绝对值">abs</button>
+          <button data-calc="exp(" data-name="指数函数" title="指数函数">exp</button>
+          <button data-calc="deg(" data-name="弧度转角度" title="弧度转角度">deg</button>
+          <button data-calc="rad(" data-name="角度转弧度" title="角度转弧度">rad</button>
+          <button data-calc="=" data-name="计算结果" class="primary" title="计算结果">=</button>
+        </div>
+        <aside class="reference-panel">
+          <h2>科学计算器</h2>
+          <dl>
+            <div><dt>三角函数</dt><dd>默认输入角度，内部自动转弧度</dd></div>
+            <div><dt>幂运算</dt><dd>使用 x^y 或键盘 ^</dd></div>
+            <div><dt>常量</dt><dd>π、e 可直接参与计算</dd></div>
+          </dl>
+          <div class="reference-note">
+            <span class="calc-copy-status" id="calcCopyStatus" aria-live="polite"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="units" class="panel">
+      <div class="panel-core unit-workspace">
+        <div class="reference-panel unit-relations">
+          <h2>常用关系</h2>
+          <dl>
+            <div><dd>1 kt = 0.5144 m/s</dd></div>
+            <div><dd>1 ft = 0.3048 m</dd></div>
+            <div><dd>1 PSI = 6894.7573 Pa</dd></div>
+            <div><dd>1 lb = 0.4536 kg</dd></div>
+            <div><dd>1 in = 0.0254 m</dd></div>
+          </dl>
+        </div>
+        <aside class="unit-sidebar">
+          <h2>单位换算</h2>
+          <div class="unit-category-list" id="unitCategoryList"></div>
+        </aside>
+        <section class="unit-board" id="unitBoard" aria-label="单位输入换算"></section>
+      </div>
+    </section>
+
+    <section id="aero" class="panel">
+      <div class="panel-core aero-layout">
+        <article class="card">
+          <h2>速度、大气与静/总参</h2>
+          <div class="form-grid compact">
+            <label>高度 m
+              <input id="altitudeM" type="number" value="0" step="any">
+            </label>
+            <label>高度 ft
+              <input id="altitudeFt" type="number" value="0" step="any">
+            </label>
+            <label>已知速度类型
+              <select id="speedType">
+                <option value="mach">马赫数 Mach</option>
+                <option value="tas">真实空速 TAS</option>
+                <option value="eas">等效空速 EAS</option>
+                <option value="cas">校准空速 CAS</option>
+              </select>
+            </label>
+            <label>速度数值
+              <input id="speedValue" type="number" value="0.85" step="any">
+            </label>
+            <label>速度单位
+              <select id="speedUnit"></select>
+            </label>
+          </div>
+          <div class="metric-grid" id="aeroResults"></div>
+        </article>
+
+        <article class="card">
+          <h2>静参 / 总参互算与流量</h2>
+          <div class="form-grid compact">
+            <label>马赫数
+              <input id="stateMach" type="number" value="0.85" step="any">
+            </label>
+            <label>静温 Ts (K)
+              <input id="staticTemp" type="number" value="288.15" step="any">
+            </label>
+            <label>静压 Ps (Pa)
+              <input id="staticPress" type="number" value="101325" step="any">
+            </label>
+            <label>总温 Tt (K)
+              <input id="totalTemp" type="number" value="" step="any">
+            </label>
+            <label>总压 Pt (Pa)
+              <input id="totalPress" type="number" value="" step="any">
+            </label>
+            <label>面积 A (m²)
+              <input id="flowArea" type="number" value="1" step="any">
+            </label>
+          </div>
+          <div class="metric-grid flow-results" id="flowResults" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="boundary" class="panel">
+      <article class="panel-core boundary-workbench">
+        <div class="input-panel">
+          <h2>四选三计算</h2>
+          <p class="hint">留空一个参数，填写另外三个后自动计算空缺项。第一层厚度、总厚度单位保持一致。</p>
+          <div class="form-grid">
+            <label>第一层厚度
+              <input id="blFirst" type="number" step="any" value="0.00001">
+            </label>
+            <label>边界层总厚度
+              <input id="blTotal" type="number" step="any" value="1">
+            </label>
+            <label>增长率
+              <input id="blRatio" type="number" step="any" value="1.5">
+            </label>
+            <label>总层数
+              <input id="blLayers" type="number" step="1" placeholder="留空自动计算">
+            </label>
+          </div>
+        </div>
+        <div class="output-panel">
+          <div class="result-band">
+            <span>计算结果</span>
+            <strong id="blResult">-</strong>
+          </div>
+          <div class="layer-preview" aria-label="边界层层厚预览">
+            <div class="layer-preview-head">
+              <span>层厚预览</span>
+              <output id="blDetails">-</output>
+            </div>
+            <div class="layer-axis" aria-hidden="true">
+              <span>wall</span>
+              <span>outer flow</span>
+            </div>
+            <div class="layer-strip" id="blPreview"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="docs" class="panel">
+      <div class="panel-core docs-grid">
+        <article class="doc-card">
+          <h2>科学计算器</h2>
+          <p>表达式先进行括号平衡和函数白名单转换，再执行计算。</p>
+          <div class="formula">x^y = exp(y ln x)</div>
+          <div class="formula">sin(θ), cos(θ), tan(θ)</div>
+        </article>
+        <article class="doc-card">
+          <h2>单位换算</h2>
+          <div class="formula">X_base = X_i · k_i</div>
+          <div class="formula">X_j = X_base / k_j</div>
+          <p>每类单位定义到基准单位的系数，任一输入变化后反算其它单位。</p>
+        </article>
+        <article class="doc-card">
+          <h2>ISA 大气</h2>
+          <div class="formula">T = T0 + Lh</div>
+          <div class="formula">P = P0 · (T/T0)^[-g0/(LR)]</div>
+          <div class="formula">ρ = P/(RT)</div>
+        </article>
+        <article class="doc-card">
+          <h2>静参 / 总参</h2>
+          <div class="formula">Tt = Ts · [1 + (γ-1)M²/2]</div>
+          <div class="formula">Pt = Ps · [1 + (γ-1)M²/2]^[γ/(γ-1)]</div>
+        </article>
+        <article class="doc-card">
+          <h2>TAS / EAS / CAS</h2>
+          <div class="formula">a = √(γRTs)</div>
+          <div class="formula">TAS = V = M · a</div>
+          <div class="formula">EAS = TAS · √(ρ/ρ0)</div>
+        </article>
+        <article class="doc-card">
+          <h2>流量计算</h2>
+          <div class="formula">ṁ = ρVA = [Ps/(RTs)] · M√(γRTs) · A</div>
+          <p>总参输入时先反求静温、静压，再代入密度、声速和质量流量公式。</p>
+        </article>
+        <article class="doc-card">
+          <h2>边界层网格</h2>
+          <div class="formula">S = y1 · (r^n - 1)/(r - 1), r ≠ 1</div>
+          <div class="formula">S = y1 · n, r = 1</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
